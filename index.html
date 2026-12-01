@@ -139,6 +139,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent-dark);outlin
 .nav__links{display:flex;align-items:center;gap:24px;list-style:none}
 .nav__links a{text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--on-dark-muted);transition:color .2s}
 .nav__links a:hover{color:var(--on-dark)}
+.nav__actions{display:flex;align-items:center;gap:10px;margin-left:auto;flex-shrink:0}
+.nav__map{display:grid;place-items:center;width:44px;height:44px;border:1px solid rgba(237,232,224,.3);border-radius:50%;color:var(--accent-dark);text-decoration:none;transition:color .2s,border-color .2s}
+.nav__map:hover{color:var(--on-dark);border-color:currentColor}
+.nav__map svg,.address-link svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .nav__call{font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap;color:var(--on-dark)}
 .burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;position:relative}
 .burger span{position:absolute;left:11px;right:11px;height:2px;background:var(--on-dark);transition:transform .25s,top .25s}
@@ -146,7 +150,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent-dark);outlin
 .nav.open .burger span:first-child{top:21px;transform:rotate(45deg)}
 .nav.open .burger span:last-child{top:21px;transform:rotate(-45deg)}
 .logo,.nav__links a{white-space:nowrap}
-@media (max-width:1120px){
+@media (max-width:1200px){
   .burger{display:block}
   .nav__call{display:none}
   .nav__links{position:absolute;top:62px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--dark);max-height:0;overflow:hidden;transition:max-height .3s}
@@ -330,6 +334,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent-dark);outlin
 .cta__grid span{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--on-dark-muted)}
 .cta__grid a,.cta__grid b{display:block;margin-top:6px;font-weight:800;font-size:18px;text-decoration:none}
 .cta__grid a:hover{color:var(--accent-dark)}
+.cta__grid .address-link{display:flex;align-items:flex-start;gap:8px}
+.address-link svg{flex-shrink:0;margin-top:2px;color:var(--accent-dark)}
+.cta__grid .address-link__text{display:inline;margin:0;font:inherit;letter-spacing:normal;text-transform:none;color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--accent-dark)}
 .cta__grid small{display:block;color:var(--on-dark-muted);font-size:14px;margin-top:4px}
 @media (max-width:760px){.cta__grid{grid-template-columns:1fr}}
 .foot{background:var(--dark);color:var(--on-dark-muted);padding:26px 0 34px;font-size:13px;border-top:1px solid rgba(237,232,224,.08)}
@@ -360,7 +367,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent-dark);outlin
       <li><a href="#merch">Мерч</a></li>
       <li><a href="#contacts">Контакты</a></li>
     </ul>
-    <a class="nav__call" href="tel:+79100959623" data-goal="tel">+7 (910) 095-96-23</a>
+    <div class="nav__actions">
+      <a class="nav__map" href="https://yandex.ru/maps/?ll=41.312819%2C56.355839&amp;z=19&amp;pt=41.312819%2C56.355839%2Cpm2rdm" target="_blank" rel="noopener" aria-label="Как проехать: Ковров, проспект Мира, 2 — Яндекс Карты" title="Как проехать — Яндекс Карты"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></a>
+      <a class="nav__call" href="tel:+79100959623" data-goal="tel">+7 (910) 095-96-23</a>
+    </div>
     <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   </div>
 </header>
@@ -663,7 +673,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent-dark);outlin
     <div class="cta__grid rv">
       <div><span>Телефон</span><a href="tel:+79100959623" data-goal="tel">+7 (910) 095-96-23</a><small>Виктория — запись на экскурсии и мерч</small></div>
       <div><span>ВКонтакте</span><a href="https://vk.ru/turkovrov" target="_blank" rel="noopener" data-goal="vk">vk.ru/turkovrov</a><small>Анонсы и голосования за маршрут</small></div>
-      <div><span>Адрес</span><a href="https://yandex.ru/maps/?ll=41.312819%2C56.355839&amp;z=19&amp;pt=41.312819%2C56.355839%2Cpm2rdm" target="_blank" rel="noopener" title="Открыть адрес на Яндекс Картах">Ковров, проспект Мира, 2</a><small>Старт экскурсии — в анонсе</small></div>
+      <div><span>Адрес</span><a class="address-link" href="https://yandex.ru/maps/?ll=41.312819%2C56.355839&amp;z=19&amp;pt=41.312819%2C56.355839%2Cpm2rdm" target="_blank" rel="noopener" title="Открыть адрес на Яндекс Картах"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span class="address-link__text">Ковров, проспект Мира, 2</span></a><small>Старт экскурсии — в анонсе</small></div>
     </div>
   </div>
 </section>
